@@ -32,7 +32,7 @@ for (const page of pages) {
 }
 
 const help = readFileSync(join(root, 'help.html'), 'utf8');
-for (const id of ['quick-start', 'connect-usb', 'connect-wifi', 'network-tools', 'mirroring', 'mirror-whiteboard', 'screenshot-editing', 'airplay', 'video-cast', 'emulator-management', 'app-analysis', 'console', 'ai-mcp', 'app-files', 'diagnostics', 'troubleshooting']) {
+for (const id of ['quick-start', 'connect-usb', 'connect-wifi', 'lan-sharing', 'network-tools', 'mirroring', 'mirror-whiteboard', 'screenshot-editing', 'airplay', 'video-cast', 'emulator-management', 'app-analysis', 'console', 'ai-mcp', 'app-files', 'diagnostics', 'troubleshooting']) {
   if (!help.includes(`id="${id}"`)) failures.push(`help.html: 缺少帮助章节 ${id}`);
 }
 
@@ -63,6 +63,27 @@ const whiteboardCard = helpCards.find((card) => card.includes('href="#mirror-whi
 const homeAnalysis = home.match(/<article class="developer-tool-card analysis-card">[\s\S]*?<\/article>/)?.[0] ?? '';
 const analysisArticle = help.match(/<article\b(?=[^>]*\bid="app-analysis")[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '';
 const analysisCard = helpCards.find((card) => card.includes('href="#app-analysis"')) ?? '';
+// 共享指南应从首页、目录和搜索到达，并与客户端的平台和会话边界一致。
+const sharingSection = home.match(/<section\b(?=[^>]*\bid="lan-sharing")[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+const sharingArticle = help.match(/<article\b(?=[^>]*\bid="lan-sharing")[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '';
+const sharingCard = helpCards.find((card) => card.includes('href="#lan-sharing"')) ?? '';
+if (!sharingSection.includes('href="help.html#lan-sharing"') || !helpSidebar.includes('href="#lan-sharing"')) {
+  failures.push('局域网共享: 首页展示与帮助目录必须能打开使用指南');
+}
+if (!sharingCard.includes('data-search-item') || !sharingArticle.includes('data-search-item')) {
+  failures.push('局域网共享: 帮助卡片与操作正文必须参与搜索');
+}
+for (const copy of ['Android', '历史重连', '30 分钟', '1 小时', '永久', 'macOS']) {
+  if (!sharingSection.includes(copy) || !sharingArticle.includes(copy)) {
+    failures.push(`局域网共享: 首页与帮助需准确介绍 ${copy}`);
+  }
+}
+if (![sharingSection, sharingArticle].every((html) => /保持(?:\s*AnyDeck\s*)?运行/.test(html))) {
+  failures.push('局域网共享: 必须说明分享方 AnyDeck 需保持运行');
+}
+for (const copy of ['分享码', '共享设备历史', '设备管理列表移除', '定位权限', '当前仅支持 Android', '同时允许一位接收者', '暂停自动规则', '旧分享码会失效']) {
+  if (!sharingArticle.includes(copy)) failures.push(`help.html: 共享指南缺少操作或边界 ${copy}`);
+}
 for (const format of ['APK', 'APKS', 'AAB', 'XAPK']) {
   if (!homeAnalysis.includes(format) || !analysisArticle.includes(format) || !analysisCard.includes(format)) {
     failures.push(`安装包分析: 首页、帮助卡片和正文必须介绍 ${format}`);
@@ -133,6 +154,13 @@ if (typeof search !== 'function') {
     const analysisMatches = searchableArticles.filter((item) => item.html.includes('id="app-analysis"') || item.html.includes('href="#app-analysis"'));
     if (analysisMatches.length !== 2 || analysisMatches.some((item) => item.hidden)) {
       failures.push(`帮助搜索: ${format} 应同时显示安装包分析卡片和正文`);
+    }
+  }
+  for (const keyword of ['局域网共享', '历史重连', '分享码', '自动准备', 'lan']) {
+    search({ target: { value: ` ${keyword} ` } });
+    const matches = searchableArticles.filter((item) => item.html.includes('id="lan-sharing"') || item.html.includes('href="#lan-sharing"'));
+    if (matches.length !== 2 || matches.some((item) => item.hidden)) {
+      failures.push(`帮助搜索: ${keyword} 应显示共享卡片和操作正文`);
     }
   }
   search({ target: { value: '' } });

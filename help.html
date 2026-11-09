@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="AnyDeck 帮助中心：Android、HarmonyOS 与 iOS USB 连接、设备投屏与白板标注、代理、端口转发、截图图片编辑、APK/APKS/AAB/XAPK 安装包分析、AI MCP 和故障排查。">
+    <meta name="description" content="AnyDeck 帮助中心：设备连接、Android 局域网共享与历史重连、共享时长与 Wi-Fi 自动准备、投屏白板、代理与端口转发、安装包分析、AI MCP 和故障排查。">
     <meta name="theme-color" content="#10b981">
     <title>帮助中心｜AnyDeck</title>
     <link rel="icon" href="assets/images/app-logo.png">
@@ -20,18 +20,19 @@
 
     <main>
       <section class="page-hero">
-        <div class="container"><p class="eyebrow">帮助中心</p><h1>你好，需要什么帮助？</h1><p class="lede">查找 USB 调试、设备连接、投屏白板、截图图片编辑、代理、端口转发、AI MCP 和诊断工作流。搜索会即时过滤当前页中的指南。</p><div class="search-wrap"><input type="search" placeholder="搜索：USB 调试、投屏白板、截图编辑…" aria-label="搜索帮助文章" data-help-search></div></div>
+        <div class="container"><p class="eyebrow">帮助中心</p><h1>你好，需要什么帮助？</h1><p class="lede">查找 USB 调试、局域网共享、历史重连、投屏白板、截图图片编辑、代理、端口转发和 AI MCP 工作流。搜索会即时过滤当前页中的指南。</p><div class="search-wrap"><input type="search" placeholder="搜索：局域网共享、历史重连、投屏白板…" aria-label="搜索帮助文章" data-help-search></div></div>
       </section>
 
       <section class="section">
         <div class="container help-layout">
-          <aside class="help-sidebar" aria-label="帮助目录"><a href="#quick-start">快速开始</a><a href="versions.html">系统版本参考</a><a href="usb-debugging.html">USB 调试指南</a><a href="#connect-usb">USB 连接</a><a href="#connect-wifi">无线连接</a><a href="#network-tools">代理与端口转发</a><a href="#mirroring">设备投屏控制</a><a href="#mirror-whiteboard">投屏白板</a><a href="#screenshot-editing">截图图片编辑</a><a href="#airplay">iOS AirPlay</a><a href="#video-cast">视频投屏</a><a href="#emulator-management">模拟器管理</a><a href="#app-analysis">应用分析</a><a href="#console">运行控制台</a><a href="#ai-mcp">AI MCP</a><a href="#app-files">应用与文件</a><a href="#diagnostics">日志与诊断</a><a href="#troubleshooting">故障排查</a></aside>
+          <aside class="help-sidebar" aria-label="帮助目录"><a href="#quick-start">快速开始</a><a href="versions.html">系统版本参考</a><a href="usb-debugging.html">USB 调试指南</a><a href="#connect-usb">USB 连接</a><a href="#connect-wifi">无线连接</a><a href="#lan-sharing">局域网共享</a><a href="#network-tools">代理与端口转发</a><a href="#mirroring">设备投屏控制</a><a href="#mirror-whiteboard">投屏白板</a><a href="#screenshot-editing">截图图片编辑</a><a href="#airplay">iOS AirPlay</a><a href="#video-cast">视频投屏</a><a href="#emulator-management">模拟器管理</a><a href="#app-analysis">应用分析</a><a href="#console">运行控制台</a><a href="#ai-mcp">AI MCP</a><a href="#app-files">应用与文件</a><a href="#diagnostics">日志与诊断</a><a href="#troubleshooting">故障排查</a></aside>
           <div class="help-content">
             <div class="help-grid">
               <article class="help-card" data-search-item><div class="icon-box">01</div><h3>开始使用</h3><p>准备 ADB、连接第一台设备，并确认授权状态。</p><a href="#quick-start">查看指南 →</a></article>
               <article class="help-card" data-search-item><div class="icon-box">API</div><h3>系统版本参考</h3><p>对照 Android、HarmonyOS 与 iOS 的版本和开发工具链。</p><a href="versions.html">查看对照表 →</a></article>
               <article class="help-card" data-search-item><div class="icon-box">USB</div><h3>USB 调试与设备信任</h3><p>按厂商查找 Android、HarmonyOS 与 iOS 的连接设置。</p><a href="usb-debugging.html">查看厂商指南 →</a></article>
               <article class="help-card" data-search-item><div class="icon-box">⌁</div><h3>连接设备</h3><p>了解 USB、TCP/IP、二维码和配对码连接。</p><a href="#connect-usb">查看指南 →</a></article>
+              <article class="help-card" data-search-item><div class="icon-box">LAN</div><h3>局域网共享</h3><p>共享 Android 手机，支持分享码连接、历史重连、共享时长与指定 Wi-Fi 自动准备。</p><a href="#lan-sharing">查看共享指南 →</a></article>
               <article class="help-card" data-search-item><div class="icon-box">⇄</div><h3>代理与端口</h3><p>配置 Android HTTP 代理，并管理正向与反向端口映射。</p><a href="#network-tools">查看指南 →</a></article>
               <article class="help-card" data-search-item><div class="icon-box">▣</div><h3>投屏控制</h3><p>打开独立窗口，使用鼠标、键盘与快捷控制。</p><a href="#mirroring">查看指南 →</a></article>
               <article class="help-card" data-search-item><div class="icon-box">✎</div><h3>投屏白板</h3><p>在实时投屏画面上划线、标记重点，随时改色、撤销或清空。</p><a href="#mirror-whiteboard">查看指南 →</a></article>
@@ -64,6 +65,33 @@
               <p>Android 11+ 推荐使用“无线调试”的二维码或配对码。电脑与手机需要在同一可互访局域网。</p>
               <ol><li>先在手机打开“无线调试”。</li><li>在 AnyDeck 设备管理中选择配对方式，录入 IP、配对端口与配对码，或使用二维码流程。</li><li>配对成功后选择调试端口建立连接。</li></ol>
               <p>连接超时通常与 VPN、系统防火墙、路由器接入点隔离或 IP/端口变化有关。</p>
+            </article>
+
+            <!-- 以桌面端实际流程为准；共享功能与手机自身的无线调试分别说明。 -->
+            <article class="article" id="lan-sharing" data-search-item>
+              <h3>局域网共享 Android 设备</h3>
+              <p>把连接在电脑 A 上的 Android 手机，通过同一 Wi-Fi 或局域网（LAN）共享给电脑 B。接收方使用 AnyDeck 与本机 ADB，即可投屏控制、管理文件、安装应用和调试。USB 场景下，手机本身无需连接 Wi-Fi。</p>
+              <p>请先将两端 AnyDeck 更新到包含共享历史与时长设置的版本，再按下面的步骤连接。</p>
+              <h4>分享方：选择设备并开启共享</h4>
+              <ol>
+                <li>先通过 USB 或无线 ADB 将手机连接到电脑 A，确认 AnyDeck 中的设备已在线并完成调试授权。</li>
+                <li>点击设备行的“共享设备”图标，选择电脑 A 的局域网地址和共享时间，再点击“开始共享”。</li>
+                <li>复制完整分享码并发送给接收者。等待连接期间，分享方的 AnyDeck 需保持运行，也可以留在系统托盘。</li>
+              </ol>
+              <h4>接收方：连接与历史重连</h4>
+              <ol>
+                <li>在电脑 B 的设备管理标题栏点击“连接共享设备”，粘贴分享码并连接。成功后，设备列表会显示“局域网共享设备”。</li>
+                <li>按本地设备的方式进入投屏、应用、文件或调试工作区。点击“断开共享设备”后，该共享设备会从设备管理列表移除。</li>
+                <li>再次打开共享管理，在“共享设备历史”中找到手机并点击“重连”。记录会保留上次连接时间，也可单独删除；分享方需先处于共享就绪状态。</li>
+              </ol>
+              <h4>共享时间</h4>
+              <ul><li><strong>30 分钟（推荐）：</strong>适合临时协作，从本次准备共享开始计时，到期自动断开。</li><li><strong>1 小时：</strong>适合较长的调试或测试，按相同方式到期结束。</li><li><strong>永久：</strong>不自动到期；分享方仍需保持 AnyDeck 运行、原手机在线。停止共享、拔线或退出应用会结束当前会话。</li></ul>
+              <h4>指定 Wi-Fi 自动准备（macOS）</h4>
+              <p>分享方可开启“连接此 Wi-Fi 时自动准备共享”。macOS 需允许定位权限以读取当前 Wi-Fi 名称；此电脑回到选定网络且原手机通过 ADB 在线时，会自动开启共享，等待另一台电脑主动连接。</p>
+              <p>离开指定网络会结束自动共享。30 分钟或 1 小时到期后不会因状态刷新而自动续期，可手动重新开始，或在下次重新进入指定网络时开启新窗口。“停止共享”也会暂停自动规则，需要重新开启后才会再次自动准备。</p>
+              <p><strong>支持范围：</strong>当前仅支持 Android 单设备 ADB 共享，一台设备同时允许一位接收者；两端操作的是同一台手机。Wi-Fi 自动准备目前支持 macOS。</p>
+              <p><strong>重连失败时：</strong>确认分享方已准备共享、原手机在线，并检查两台电脑的局域网互访与防火墙设置。共享已到期时由分享方重新开启；删除分享方规则后，旧分享码会失效。地址变化且局域网发现受阻时，重新复制当前分享码连接；旧临时分享码在分享方重建后也需重新获取。</p>
+              <p>分享码授予设备操作权限，请仅发送给接收者。分享方删除“我的共享”规则会撤销旧访问凭据；接收方删除历史记录只移除本机的重连记录。</p>
             </article>
 
             <article class="article" id="network-tools" data-search-item>

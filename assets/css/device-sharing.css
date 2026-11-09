@@ -1,0 +1,185 @@
+/* 局域网共享展示：复用官网色彩变量，窄屏按设备连接顺序纵向排列。 */
+.lan-sharing {
+  background: var(--surface);
+}
+
+.lan-sharing-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 46px;
+}
+
+.lan-sharing-capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 18px;
+}
+
+.lan-sharing-capabilities span {
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--brand-dark);
+  background: var(--brand-pale);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lan-sharing-note,
+.lan-sharing-preview figcaption {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.lan-sharing-preview {
+  min-width: 0;
+  margin: 0;
+}
+
+.lan-sharing-panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--brand-pale), var(--paper));
+  box-shadow: var(--shadow);
+}
+
+.lan-sharing-panel-head,
+.lan-sharing-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 18px 22px;
+  font-size: 12px;
+}
+
+.lan-sharing-panel-head {
+  border-bottom: 1px solid var(--line);
+}
+
+.lan-sharing-panel-head strong {
+  font-size: 14px;
+}
+
+.lan-sharing-panel-head span {
+  color: var(--brand-dark);
+}
+
+.lan-sharing-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 28px 22px;
+}
+
+.lan-sharing-node {
+  min-width: 0;
+  padding: 20px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.lan-sharing-node svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 14px;
+  color: var(--brand-dark);
+}
+
+.lan-sharing-node span,
+.lan-sharing-node strong {
+  display: block;
+}
+
+.lan-sharing-node span,
+.lan-sharing-node p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.lan-sharing-node strong {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.lan-sharing-node p {
+  margin: 6px 0 0;
+}
+
+.lan-sharing-recipient {
+  border-color: var(--brand);
+}
+
+.lan-sharing-arrow {
+  color: var(--brand-dark);
+  text-align: center;
+}
+
+.lan-sharing-arrow span {
+  display: block;
+  font-size: 10px;
+}
+
+.lan-sharing-arrow b {
+  display: block;
+  font-size: 24px;
+}
+
+.lan-sharing-summary {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.lan-sharing-summary strong {
+  margin-left: 8px;
+  color: var(--ink);
+}
+
+.lan-sharing-preview figcaption {
+  margin-top: 14px;
+  text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .lan-sharing-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 520px) {
+  .lan-sharing-flow {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px;
+  }
+
+  .lan-sharing-node {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+    padding: 16px;
+    text-align: left;
+  }
+
+  .lan-sharing-node svg {
+    grid-row: span 3;
+    margin: 0;
+  }
+
+  .lan-sharing-arrow b {
+    transform: rotate(90deg);
+  }
+
+  .lan-sharing-arrow span {
+    display: none;
+  }
+}
