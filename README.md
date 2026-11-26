@@ -43,4 +43,4 @@ git push origin main
 
 部署机制与回退说明见 [知识库](agent/knowledge/github-pages-deployment.md)。
 
-> 当前官网只提供源码下载。发布 AnyDeck 二进制安装包后，请同步更新 `download.html` 中的 Release 状态与下载入口。
+macOS Apple Silicon 与 Intel 的安装包见[软件下载页](https://solomanlove.github.io/AnyDeckWeb/download.html)。发布新版本后，请同步更新 `download.html` 的版本文案与附件链接。

@@ -2,7 +2,7 @@
 
 ## 需求与范围
 
-v1.0.1 下载页分别提供 Apple Silicon（arm64）与 Intel（x86_64）的固定版本 DMG 按钮和 ZIP 链接，并提供共用 SHA-256 与 Release 入口。要求 macOS 12 或更新，用户按“关于本机”的芯片或处理器选择对应版本。Windows、Linux 维持未开放下载状态。
+当前 v1.0.2 下载页分别提供 Apple Silicon（arm64）与 Intel（x86_64）的固定版本 DMG 按钮和 ZIP 链接，并提供共用 SHA-256 与 Release 入口。要求 macOS 12 或更新，用户按“关于本机”的芯片或处理器选择对应版本。Windows、Linux 维持未开放下载状态。
 
 下载入口更新限于下载页；后续 scrcpy 依赖纠错同步覆盖首页、帮助页与下载页。不改截图或图片资源。
 
@@ -35,3 +35,9 @@ git push origin main
 本地 `npm test`（5 页内容检查、6 项 Node tests）与 `npm run build` 通过；现有 Chrome 标签页的桌面及 390px 手机宽度预览中，两个 DMG 按钮正常显示，临时 viewport 已恢复。
 
 2026-11-09 v1.0.1 正式 Release 已确认公开（非 Draft / Pre-release），包含两架构 DMG/ZIP、安装说明与 SHA256SUMS 共 6 项附件，公开附件 digest 与校验清单一致。[发布恢复 CI](https://github.com/solomanlove/AnyDeck/actions/runs/42639483206) 从与 Tag 完全相同 commit 的[成功双架构构建](https://github.com/solomanlove/AnyDeck/actions/runs/42630601956)取得产物，重新通过校验和、35 个 Mach-O/架构/签名校验及 Intel 启动检查后发布。官网仅推送本次下载入口改动，保留另一项尚未推送的局域网共享本地提交。
+
+## v1.0.2 下载更新
+
+- 下载页的版本文案、Apple Silicon（arm64）与 Intel（x86_64）的 DMG 按钮、备用 ZIP、校验清单和 Release 链接统一固定到 v1.0.2。 [AnyDeck v1.0.2 Release](https://github.com/solomanlove/AnyDeck/releases/tag/v1.0.2)
+- 应用发布后的公开下载验证已完整取回两种架构的 DMG 和 ZIP，文件与发布校验清单一致。 [安装包公开下载验证](https://github.com/solomanlove/AnyDeck/actions/runs/45829260160)
+- 官网回归检查两个架构的 DMG 按钮文案和目标文件一一对应。GitHub Pages 部署后，从公网下载页提取两个按钮的目标并验证可匿名读取安装包字节。
