@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 
@@ -62,11 +62,12 @@ test('存储不可用时仍可手动切换主题', () => {
   assert.equal(root.dataset.theme, 'dark');
 });
 
-test('首页、软件下载和帮助中心的中英文导航均接入同一主题', () => {
+test('所有中英文页面的导航均接入同一主题', () => {
   for (const dir of ['', 'en/']) {
     const assets = dir ? '../assets' : 'assets';
-    for (const page of ['index', 'download', 'help']) {
-      const html = readFileSync(new URL(`../${dir}${page}.html`, import.meta.url), 'utf8');
+    const directory = new URL(`../${dir}`, import.meta.url);
+    for (const page of readdirSync(directory).filter((file) => file.endsWith('.html'))) {
+      const html = readFileSync(new URL(page, directory), 'utf8');
       const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];
       const actions = html.match(/<div class="nav-actions">([\s\S]*?)<\/div>/)[1];
       assert.ok(head.includes(`src="${assets}/js/theme.js"`));

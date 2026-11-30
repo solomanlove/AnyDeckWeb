@@ -21,7 +21,7 @@
   outline-offset: 3px;
 }
 
-/* 图标跟随按钮前景色，六个页面共用同一组太阳和月亮。 */
+/* 图标跟随按钮前景色，全站共用同一组太阳和月亮。 */
 .theme-toggle::before {
   content: "";
   width: 20px;
@@ -153,6 +153,39 @@
 
 [data-theme="dark"] .article code {
   color: var(--brand-dark);
+}
+
+/* 版本表与 USB 指南的表头、标签和提示块沿用同一套暗色配色。 */
+[data-theme="dark"] :is(.version-jump a, .usb-jump-links a) {
+  background: var(--surface);
+}
+
+[data-theme="dark"] :is(.version-jump a, .usb-jump-links a):hover,
+[data-theme="dark"] .usb-note,
+[data-theme="dark"] .status-chip {
+  background: var(--brand-pale);
+}
+
+[data-theme="dark"] .usb-note {
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .status-chip {
+  color: var(--brand-dark);
+}
+
+[data-theme="dark"] .status-chip.new {
+  color: var(--paper);
+  background: var(--brand-dark);
+}
+
+[data-theme="dark"] .version-detail.alt {
+  background: var(--surface);
+}
+
+[data-theme="dark"] :is(.version-table th, .version-callout) {
+  color: var(--muted);
+  background: var(--paper);
 }
 
 @media (max-width: 720px) {
