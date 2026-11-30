@@ -19,7 +19,10 @@
     root.dataset.theme = theme;
     themeColor.content = theme === 'dark' ? '#101a16' : '#10b981';
     if (button) {
-      const label = theme === 'dark' ? '切换到白天主题' : '切换到暗黑主题';
+      const labels = root.lang === 'en'
+        ? { dark: 'Switch to light theme', light: 'Switch to dark theme' }
+        : { dark: '切换到白天主题', light: '切换到暗黑主题' };
+      const label = labels[theme];
       button.setAttribute('aria-label', label);
       button.title = label;
     }

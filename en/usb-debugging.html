@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Enable USB debugging on Xiaomi, OPPO, OnePlus, realme, vivo, iQOO, Samsung, Honor and Huawei phones, and connect HarmonyOS and iOS devices to AnyDeck.">
+    <meta name="theme-color" content="#10b981">
+    <title>USB debugging and device trust | AnyDeck</title>
+    <link rel="alternate" hreflang="zh-CN" href="../usb-debugging.html">
+    <script src="../assets/js/language.js"></script>
+    <link rel="icon" href="../assets/images/app-logo.png">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=20261029a">
+    <link rel="stylesheet" href="../assets/css/language.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html"><img src="../assets/images/app-logo.png" alt="AnyDeck Logo"><span>AnyDeck</span></a>
+        <div class="nav-links" data-nav-links><a href="index.html#features">Features</a><a href="download.html">Downloads</a><a href="help.html" aria-current="page">Help center</a><a href="https://github.com/solomanlove/AnyDeck" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+        <div class="nav-actions"><a class="button primary" href="help.html">Back to help</a><a class="language-switch" data-language-switch href="../usb-debugging.html" hreflang="zh-CN" lang="zh-CN">中文</a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle>☰</button></div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero usb-hero">
+        <div class="container">
+          <p class="eyebrow">USB connection guide</p>
+          <h1>Prepare your phone<br>for AnyDeck.</h1>
+          <p class="lede">Menu names vary by manufacturer. Choose your OS and brand to establish a trusted debugging connection.</p>
+          <div class="hero-actions usb-jump-links" aria-label="Jump to platform guide"><a href="#android">Android manufacturers</a><a href="#harmonyos">HarmonyOS</a><a href="#ios">iPhone / iPad</a><a href="#verify">Verify connection</a><a href="#troubleshooting">Connection issues</a></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container usb-overview">
+          <article class="usb-overview-card"><span class="platform-mark">ADB</span><h2>Android</h2><p>Enable Developer options and USB debugging, then accept the RSA authorization prompt.</p></article>
+          <article class="usb-overview-card"><span class="platform-mark">HDC</span><h2>HarmonyOS</h2><p>HarmonyOS 5 and later use HDC. Some earlier compatible versions can connect using ADB.</p></article>
+          <article class="usb-overview-card"><span class="platform-mark">iOS</span><h2>iPhone / iPad</h2><p>On iOS, trust the computer first. Enable Developer Mode when you need development features. There is no USB debugging switch.</p></article>
+        </div>
+      </section>
+
+      <section class="section section-soft usb-section" id="android">
+        <div class="container">
+          <div class="usb-section-head"><div><p class="eyebrow">Android / ADB</p><h2>Enable USB debugging by manufacturer</h2></div><p class="lede">Menu labels vary by OS version. Search Settings for “Build number”, “Developer options” or “USB debugging” if you cannot find an item.</p></div>
+          <div class="vendor-grid">
+            <article class="vendor-card"><span class="vendor-label">Google / Motorola / Lenovo / ASUS / Nothing</span><h3>Stock and near-stock Android</h3><ol><li>Go to Settings → About phone and tap Build number seven times.</li><li>Return to Settings → System → Developer options.</li><li>Enable USB debugging, connect to the computer and approve the RSA prompt.</li></ol><code class="settings-path">About phone → Build number × 7<br>System → Developer options → USB debugging</code></article>
+
+            <article class="vendor-card"><span class="vendor-label">Xiaomi / Redmi / POCO</span><h3>Xiaomi and Redmi: MIUI and HyperOS</h3><ol><li>Open Settings → About phone / My device → Detailed info and specs / All specs.</li><li>Tap OS version, HyperOS version or MIUI version seven times.</li><li>Go to Additional settings → Developer options and enable USB debugging.</li><li>If the phone is detected but control fails, check USB debugging (Security settings). Some versions require a Xiaomi account.</li></ol><code class="settings-path">About phone → OS / MIUI version × 7<br>Additional settings → Developer options → USB debugging</code></article>
+
+            <article class="vendor-card"><span class="vendor-label">OPPO / OnePlus / realme</span><h3>ColorOS / OxygenOS / realme UI</h3><ol><li>Open Settings → About phone / About device → Version.</li><li>Tap Build number seven times and enter the lock screen passcode.</li><li>On ColorOS 14.1 or later, look under System &amp; update → Developer options. On earlier versions, check System settings or Additional settings.</li><li>Enable USB debugging and confirm.</li></ol><code class="settings-path">About device → Version → Build number × 7<br>System &amp; update / System settings → Developer options</code></article>
+
+            <article class="vendor-card"><span class="vendor-label">vivo / iQOO</span><h3>OriginOS / Funtouch OS</h3><ol><li>Go to Settings → System management → About phone → Version information.</li><li>Tap Software version seven times.</li><li>Return to System management → Developer options.</li><li>Enable USB debugging and allow the connection when prompted.</li></ol><code class="settings-path">System management → About phone → Software version × 7<br>System management → Developer options → USB debugging</code></article>
+
+            <article class="vendor-card"><span class="vendor-label">Samsung Galaxy</span><h3>Samsung One UI</h3><ol><li>Go to Settings → About phone → Software information.</li><li>Tap Build number seven times and enter your lock screen passcode.</li><li>Return to the main Settings page and open Developer options at the bottom.</li><li>Enable USB debugging and authorize the connected computer.</li></ol><code class="settings-path">About phone → Software information → Build number × 7<br>Settings → Developer options → USB debugging</code></article>
+
+            <article class="vendor-card"><span class="vendor-label">Honor</span><h3>Honor MagicOS</h3><ol><li>Go to Settings → About phone.</li><li>Tap Build number seven times.</li><li>Return to Settings → System &amp; updates → Developer options.</li><li>Enable USB debugging and accept the computer’s RSA fingerprint.</li></ol><code class="settings-path">About phone → Build number × 7<br>System &amp; updates → Developer options → USB debugging</code></article>
+
+            <article class="vendor-card"><span class="vendor-label">Huawei EMUI</span><h3>Huawei EMUI</h3><ol><li>Go to Settings → About phone.</li><li>Tap Build number seven times and enter the lock screen passcode.</li><li>Go to Settings → System &amp; updates → Developer options.</li><li>Enable USB debugging. If the device is missing in charge-only mode, enable Allow ADB debugging in charge-only mode.</li></ol><code class="settings-path">About phone → Build number × 7<br>System &amp; updates → Developer options → USB debugging</code></article>
+
+            <article class="vendor-card"><span class="vendor-label">Meizu / other Android phones</span><h3>Meizu Flyme and other brands</h3><ol><li>Open Settings → About phone and tap Build number or Software version seven times.</li><li>Look for Developer options under System, Accessibility or Additional settings.</li><li>Enable USB debugging. Use Settings search if the menus differ.</li><li>OEM unlocking and bootloader unlocking are unnecessary.</li></ol><code class="settings-path">Search Settings → Developer options / USB debugging</code></article>
+          </div>
+          <div class="usb-note"><p><strong>Before connecting.</strong> Keep the phone unlocked and select File transfer / Android Auto as the USB mode if needed. Check the computer’s RSA fingerprint in the Allow USB debugging prompt. Select Always allow only on your own computer.</p></div>
+        </div>
+      </section>
+
+      <section class="section usb-section" id="harmonyos">
+        <div class="container">
+          <div class="usb-section-head"><div><p class="eyebrow">HarmonyOS / HDC</p><h2>Enable USB debugging on HarmonyOS</h2></div><p class="lede">HarmonyOS 4.x and earlier use different menus and connection protocols from HarmonyOS 5 and later. Check Settings → About phone for your version.</p></div>
+          <div class="vendor-grid">
+            <article class="vendor-card"><span class="vendor-label">HarmonyOS 4.x and earlier</span><h3>Compatible system versions</h3><ol><li>In Settings, search for and open Software version.</li><li>Tap HarmonyOS version seven times until developer mode is enabled.</li><li>Go to Settings → System &amp; updates → Developer options.</li><li>Enable USB debugging. If using charge-only mode, also enable Allow ADB debugging in charge-only mode.</li><li>Connect to the computer and approve the RSA debugging prompt.</li></ol><code class="settings-path">HarmonyOS version × 7<br>System &amp; updates → Developer options → USB debugging</code></article>
+
+            <article class="vendor-card"><span class="vendor-label">HarmonyOS 5+</span><h3>Native HarmonyOS</h3><ol><li>Open Settings → Device name / Device model and find Software version number.</li><li>Tap Software version number seven times. Follow the prompts to restart and enable Developer options.</li><li>After restarting, open Settings → System → Developer options.</li><li>Enable USB debugging and authorize the computer when connected.</li><li>AnyDeck discovers the device with HDC. Do not use <code>adb devices</code> to check an HDC connection.</li></ol><code class="settings-path">Device model → Software version number × 7 → Restart<br>System → Developer options → USB debugging</code></article>
+          </div>
+          <div class="usb-note"><p><strong>Note.</strong> Work profiles, child mode, Digital Balance, PrivateSpace or organization policies may hide or disable Developer options. Switch to the main space and check the policy with your administrator.</p></div>
+        </div>
+      </section>
+
+      <section class="section section-soft usb-section" id="ios">
+        <div class="container">
+          <div class="usb-section-head"><div><p class="eyebrow">iOS / USB pairing</p><h2>Trust a computer on iPhone or iPad</h2></div><p class="lede">USB pairing enables normal device discovery on iOS. Enable Developer Mode for local development builds, Xcode debugging or automation. There is no USB debugging switch.</p></div>
+          <div class="vendor-grid">
+            <article class="vendor-card"><span class="vendor-label">All iPhone and iPad models</span><h3>Pair over USB</h3><ol><li>Connect with a data-capable USB-C or Lightning cable and unlock the device.</li><li>On Mac, click Allow when prompted to let the accessory connect.</li><li>When the device asks “Trust This Computer?”, tap Trust and enter your passcode.</li><li>Refresh the device list in AnyDeck.</li></ol><code class="settings-path">Connect and unlock → Allow accessory → Trust computer</code></article>
+
+            <article class="vendor-card"><span class="vendor-label">iOS / iPadOS 16+</span><h3>Enable Developer Mode when needed</h3><ol><li>Start pairing in Xcode’s device management window first. The Developer Mode setting may be hidden until then.</li><li>Open Settings → Privacy &amp; Security → Developer Mode.</li><li>Turn it on and restart when prompted.</li><li>Unlock the device, confirm Turn On Developer Mode and enter your passcode.</li><li>Reconnect to AnyDeck to continue with WDA or development debugging.</li></ol><code class="settings-path">Privacy &amp; Security → Developer Mode → Restart → Confirm</code></article>
+          </div>
+          <div class="usb-note"><p><strong>Trust and permissions.</strong> Trusting a computer grants access to device information. Developer Mode allows locally signed development apps to run. Only authorize trusted computers. To reset trusted computers, open Settings → General → Transfer or Reset → Reset → Reset Location &amp; Privacy.</p></div>
+        </div>
+      </section>
+
+      <section class="section usb-section" id="verify">
+        <div class="container">
+          <div class="usb-section-head"><div><p class="eyebrow">Verify the connection</p><h2>Check that your device is reachable</h2></div><p class="lede">Use the platform CLI to check the connection, then refresh AnyDeck. This helps distinguish OS authorization problems from display issues in the app.</p></div>
+          <div class="usb-check-grid">
+            <article class="usb-check-card"><h3>Android / HarmonyOS</h3><p>Android should show <code>device</code>. On HarmonyOS 5 or later, the target should appear in the HDC list.</p><pre class="code-panel"><code>adb devices
+hdc list targets</code></pre><ul><li><code>unauthorized</code>: unlock the phone and approve the prompt.</li><li><code>offline</code>: reconnect the cable and refresh.</li><li>Empty list: check the cable, USB port, system settings and drivers.</li></ul></article>
+            <article class="usb-check-card"><h3>iPhone / iPad</h3><p>On a Mac with Xcode installed, use the device control command to list paired devices.</p><pre class="code-panel"><code>xcrun devicectl list devices</code></pre><ul><li>Device missing: unlock it and confirm Trust This Computer again.</li><li>Developer Mode missing: initiate pairing in Xcode’s device management window first.</li><li>On Windows, install Apple Devices and its drivers. AnyDeck’s iOS development features primarily target macOS.</li></ul></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft usb-section" id="troubleshooting">
+        <div class="container">
+          <div class="usb-section-head"><div><p class="eyebrow">Troubleshooting</p><h2>Still cannot see your device?</h2></div><p class="lede">Work through the physical connection and OS permissions first. Reinstalling AnyDeck is rarely necessary.</p></div>
+          <div class="usb-check-grid">
+            <article class="usb-check-card"><h3>Check these five things</h3><ol><li>Use a cable that supports data transfer.</li><li>Keep the device unlocked, reconnect it and watch for prompts.</li><li>Connect directly to a USB port and temporarily remove the dock.</li><li>On Android, set the USB mode to File transfer.</li><li>Close other device managers, IDEs or debuggers using the device, then refresh.</li></ol></article>
+            <article class="usb-check-card"><h3>Request authorization again</h3><ul><li><strong>Android.</strong> Revoke USB debugging authorizations in Developer options. Reconnect and approve again.</li><li><strong>HarmonyOS.</strong> Toggle USB debugging off and on. Check that you are in the main space and organization policy allows debugging.</li><li><strong>iOS.</strong> Reset Location &amp; Privacy, reconnect and tap Trust again.</li><li><strong>If it still fails.</strong> File an issue with the device model, OS version, CLI output and AnyDeck diagnostic log.</li></ul><a class="button secondary" href="https://github.com/solomanlove/AnyDeck/issues" target="_blank" rel="noreferrer">File a GitHub issue ↗</a></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section usb-section" aria-labelledby="sources-title">
+        <div class="container"><p class="eyebrow">Official documentation</p><h2 id="sources-title">Official references</h2><p class="lede">Menus can change after system updates. Check the vendor’s documentation for current steps.</p><ul class="source-list"><li><a href="https://developer.android.com/studio/debug/dev-options" target="_blank" rel="noreferrer">Android Developers: Configure on-device developer options <span>Open ↗</span></a></li><li><a href="https://consumer.huawei.com/cn/support/content/zh-cn00407281/" target="_blank" rel="noreferrer">Huawei: USB debugging across HarmonyOS versions <span>Open ↗</span></a></li><li><a href="https://www.mi.com/global/support/faq/details/KA-168765/" target="_blank" rel="noreferrer">Xiaomi: Enable Developer options <span>Open ↗</span></a></li><li><a href="https://support.oppo.com/au/answer/?aid=neu9332" target="_blank" rel="noreferrer">OPPO: Enable USB debugging by ColorOS version <span>Open ↗</span></a></li><li><a href="https://www.samsung.com/uk/support/mobile-devices/how-do-i-turn-on-the-developer-options-menu-on-my-samsung-galaxy-device/" target="_blank" rel="noreferrer">Samsung: Enable Developer options <span>Open ↗</span></a></li><li><a href="https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device" target="_blank" rel="noreferrer">Apple Developer: Enabling Developer Mode <span>Open ↗</span></a></li><li><a href="https://support.apple.com/guide/iphone/connect-iphone-and-your-computer-with-a-cable-iph42d9b3178/ios" target="_blank" rel="noreferrer">Apple Support: Connect iPhone and computer with a cable <span>Open ↗</span></a></li></ul></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img src="../assets/images/app-logo.png" alt=""><span>AnyDeck</span></a><p>A lightweight workspace for mobile device debugging and management.</p></div><div><h3>On this page</h3><div class="footer-links"><a href="#android">Android manufacturers</a><a href="#harmonyos">HarmonyOS</a><a href="#ios">iPhone / iPad</a></div></div><div><h3>Help</h3><div class="footer-links"><a href="help.html">Help center</a><a href="versions.html">Version reference</a><a href="https://github.com/solomanlove/AnyDeck/issues" target="_blank" rel="noreferrer">Report an issue</a></div></div></div><div class="footer-bottom"><span>© <span data-year></span> AnyDeck contributors.</span><span>Last updated October 29, 2026</span></div></div></footer>
+    <script src="../assets/js/site.js" defer></script>
+  </body>
+</html>

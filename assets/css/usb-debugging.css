@@ -120,6 +120,7 @@
 }
 
 .usb-note strong { color: var(--brand-dark); }
+.usb-check-card { min-width: 0; }
 .usb-check-card .code-panel { margin-top: 18px; }
 
 .source-list {

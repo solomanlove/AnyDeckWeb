@@ -16,7 +16,7 @@ test('发布产物包含全部官网页面，且页面和 CSS 资源在项目子
   buildSite(output);
 
   const pages = readdirSync(root).filter((entry) => entry.endsWith('.html'));
-  assert.deepEqual(readdirSync(output).sort(), [...pages, 'assets', '.nojekyll'].sort());
+  assert.deepEqual(readdirSync(output).sort(), [...pages, 'en', 'assets', '.nojekyll'].sort());
   for (const page of pages) {
     assert.equal(readFileSync(join(output, page), 'utf8'), readFileSync(join(root, page), 'utf8'));
   }

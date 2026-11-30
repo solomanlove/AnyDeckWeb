@@ -7,3 +7,4 @@
 | [GitHub Pages 自动发布](github-pages-deployment.md) | GitHub 仓库、公网地址、测试与打包、部署权限及回退机制 |
 | [帮助中心布局](help-center-layout.md) | 目录宽度、正文间距、响应式布局与样式缓存更新 |
 | [首页主题切换](home-theme.md) | 首页配色、系统偏好、手动选择与回归验证 |
+| [官网中英文版本](site-languages.md) | 页面对应关系、语言偏好、章节跳转及双语内容维护 |

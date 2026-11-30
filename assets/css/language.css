@@ -1,0 +1,35 @@
+/* 语言入口始终可见，与首页主题按钮共用导航配色。 */
+.language-switch {
+  display: inline-grid;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.language-switch:hover,
+.language-switch:focus-visible {
+  border-color: var(--brand-dark);
+  color: var(--brand-dark);
+}
+
+@media (min-width: 721px) and (max-width: 900px) {
+  .nav.container,
+  .nav .nav-links {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav.container,
+  .nav .nav-actions {
+    gap: 5px;
+  }
+}

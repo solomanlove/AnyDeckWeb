@@ -13,6 +13,8 @@ AnyDeck 的产品官网、软件下载页与帮助中心。项目使用原生 HT
 - `usb-debugging.html`：Android 厂商、HarmonyOS 与 iOS USB 连接指南
 - `versions.html`：平台版本与 API 对照
 
+五个页面均提供中英文版本。点击右上角的 English 或中文可在相同页面和章节间切换。英文页面位于 `en/`，共用相同的图片、样式与脚本。从官网根地址再次进入时会恢复上次手动选择的语言。
+
 ## 本地预览
 
 ```bash
@@ -31,7 +33,7 @@ npm test
 
 仓库通过 `.github/workflows/pages.yml` 自动发布：推送 `main` → Node.js 24 执行测试 → 生成 `dist/` → 上传 Pages artifact → 公网部署。测试失败会停止发布，Actions 中也支持手动运行。
 
-`dist/` 只包含官网页面、`assets/` 与 `.nojekyll`。打包不会改写页面和相对路径，测试、脚本、知识库等开发文件不进入网站目录。使用 Node.js 24 或更新版本可在本地验证相同产物：
+`dist/` 只包含官网中文页面、`en/` 英文页面、`assets/` 与 `.nojekyll`。打包不会改写页面和相对路径，测试、脚本、知识库等开发文件不进入网站目录。使用 Node.js 24 或更新版本可在本地验证相同产物：
 
 ```bash
 npm test

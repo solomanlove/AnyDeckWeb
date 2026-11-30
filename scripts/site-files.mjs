@@ -5,6 +5,7 @@ export const publicEntries = [
   'help.html',
   'usb-debugging.html',
   'versions.html',
+  'en',
   'assets',
   '.nojekyll',
 ];
