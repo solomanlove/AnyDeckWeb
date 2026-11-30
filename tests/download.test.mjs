@@ -5,9 +5,9 @@ import test from 'node:test';
 
 const html = readFileSync(new URL('../download.html', import.meta.url), 'utf8');
 const release = 'https://github.com/solomanlove/AnyDeck/releases';
-const tag = 'v1.0.2';
+const tag = 'v1.0.3';
 
-test('macOS v1.0.2 展示当前版本并将两个架构的按钮链接到对应安装包', () => {
+test('macOS v1.0.3 展示当前版本并将两个架构的按钮链接到对应安装包', () => {
   const card = html.match(/<article\b[^>]*id="macos-download"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '';
   assert.match(card, /Apple Silicon（M1 或更新）/);
   assert.match(card, /macOS 12/);
