@@ -1,0 +1,125 @@
+/* 首页的主题入口在窄屏与导航菜单并排显示。 */
+.theme-toggle:not([hidden]) {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--brand-dark);
+  outline-offset: 3px;
+}
+
+.theme-sun,
+[data-theme="dark"] .theme-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-sun {
+  display: inline;
+}
+
+/* 共用色板负责正文与卡片，独立展示区保留各自的品牌强调色。 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101a16;
+  --surface: #1b2923;
+  --ink: #edf6f1;
+  --muted: #aec1b6;
+  --line: #364a3f;
+  --brand-dark: #78dfb2;
+  --brand-pale: #203d31;
+  --shadow: 0 24px 64px rgb(0 0 0 / 28%);
+}
+
+[data-theme="dark"] .site-header {
+  border-color: var(--line);
+  background: rgb(16 26 22 / 92%);
+}
+
+[data-theme="dark"] .button.primary {
+  color: var(--paper);
+}
+
+[data-theme="dark"] :is(.nav-links, .menu-toggle, .network-panel-head, .network-type) {
+  color: var(--ink);
+}
+
+[data-theme="dark"] :is(.hero-note, .tool-kicker, .analysis-summary small, .flow-path,
+    .mirror-whiteboard-preview figcaption, .airplay-note, .footer-bottom) {
+  color: var(--muted);
+}
+
+[data-theme="dark"] :is(.platform-strip, .brand-story, .developer-tools, .site-footer) {
+  background: #15221c;
+}
+
+[data-theme="dark"] :is(.app-frame, .floating-card, .word-card, .network-flow-panel) {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+[data-theme="dark"] :is(.emulator-row, .version-row) {
+  border-color: var(--line);
+}
+
+[data-theme="dark"] :is(.analysis-summary div, .network-flow-row, .status) {
+  color: var(--muted);
+  border-color: var(--line);
+  background: var(--paper);
+}
+
+[data-theme="dark"] :is(.platform-tags span, .status.running, .network-pills span,
+    .network-panel-head b, .network-status, .mirror-whiteboard-actions span,
+    .flow-path strong, .flow-path code) {
+  color: var(--brand-dark);
+  background: var(--brand-pale);
+}
+
+[data-theme="dark"] .proxy-flow .flow-path code,
+[data-theme="dark"] .airplay-pills span {
+  color: #b2ceff;
+  background: #20334c;
+}
+
+[data-theme="dark"] .reverse-flow .flow-path strong:first-child {
+  color: #ffd397;
+  background: #3f3222;
+}
+
+[data-theme="dark"] .mirror-whiteboard {
+  background-color: #15271e;
+}
+
+[data-theme="dark"] .version-reference {
+  background: linear-gradient(var(--paper), #172820);
+}
+
+[data-theme="dark"] .network-tools {
+  background: linear-gradient(145deg, #132a22, #17232b 58%, #19243a);
+}
+
+[data-theme="dark"] .airplay {
+  background-color: #152131;
+}
+
+[data-theme="dark"] .airplay .eyebrow {
+  color: #9fc5ff;
+}
+
+@media (max-width: 720px) {
+  [data-theme="dark"] .nav-links {
+    background: var(--surface);
+  }
+}

@@ -7,7 +7,7 @@ AnyDeck 的产品官网、软件下载页与帮助中心。项目使用原生 HT
 
 ## 页面
 
-- `index.html`：产品与功能介绍
+- `index.html`：产品与功能介绍，右上角可切换白天与暗黑主题。首次访问跟随系统，手动选择会保存在当前浏览器。
 - `download.html`：软件下载与环境要求
 - `help.html`：帮助中心入口与功能指南
 - `usb-debugging.html`：Android 厂商、HarmonyOS 与 iOS USB 连接指南
