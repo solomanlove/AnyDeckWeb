@@ -55,3 +55,23 @@ test('重复打包清除旧产物，开发文件不会进入网站目录', (t) =
     assert.equal(existsSync(join(output, entry)), false, `${entry} 不应进入发布产物`);
   }
 });
+
+// 中英文首页共用一组实拍图，HTML 的固有尺寸须与 PNG 一致以预留正确空间。
+test('中英文首页的四张产品截图一致，且声明尺寸与图片匹配', () => {
+  const expected = ['home', 'apps', 'performance', 'files'];
+  function screenshotPaths(page) {
+    const html = readFileSync(join(root, page), 'utf8');
+    const images = [...html.matchAll(/<img\b[^>]*src="([^"]*\/screenshot-([^"?]+)\.png(?:\?[^"]*)?)"[^>]*>/g)];
+    assert.deepEqual(images.map((match) => match[2]), expected);
+    return images.map(([tag, src]) => {
+      const url = new URL(src, new URL(page, base));
+      const file = join(root, url.pathname.slice(base.pathname.length));
+      const png = readFileSync(file);
+      assert.equal(png.toString('ascii', 12, 16), 'IHDR');
+      assert.equal(Number(tag.match(/\bwidth="(\d+)"/)?.[1]), png.readUInt32BE(16));
+      assert.equal(Number(tag.match(/\bheight="(\d+)"/)?.[1]), png.readUInt32BE(20));
+      return url.href;
+    });
+  }
+  assert.deepEqual(screenshotPaths('index.html'), screenshotPaths('en/index.html'));
+});

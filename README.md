@@ -46,3 +46,7 @@ git push origin main
 部署机制与回退说明见 [知识库](agent/knowledge/github-pages-deployment.md)。
 
 macOS Apple Silicon 与 Intel 的安装包见[软件下载页](https://solomanlove.github.io/AnyDeckWeb/download.html)。发布新版本后，请同步更新 `download.html` 的版本文案与附件链接。
+
+## 官网产品截图
+
+中英文首页共用 `assets/images/screenshot-*.png`。本组图片于 2026-11-30 使用 AnyDeck 1.0.3 macOS Release 连接 Redmi K40 实拍，分辨率为 2200 × 1560。概览中的设备标识与状态栏中的本机 IP 已遮盖。替换图片时同步更新两页的资源版本参数与图片尺寸。
