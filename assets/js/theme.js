@@ -1,4 +1,4 @@
-// 在首页样式加载前应用主题，刷新时直接使用上次选择的配色。
+// 在页面样式加载前应用主题，刷新时直接使用上次选择的配色。
 (() => {
   const key = 'anydeck.home.theme';
   const system = window.matchMedia('(prefers-color-scheme: dark)');
@@ -7,11 +7,13 @@
   let preference;
   let button;
 
-  try {
-    const saved = localStorage.getItem(key);
-    if (saved === 'light' || saved === 'dark') preference = saved;
-  } catch {
-    // 浏览器限制本地存储时，仍可在当前页面切换。
+  function readPreference() {
+    try {
+      const saved = localStorage.getItem(key);
+      preference = saved === 'light' || saved === 'dark' ? saved : undefined;
+    } catch {
+      // 浏览器限制本地存储时保留当前页面的选择。
+    }
   }
 
   function renderTheme() {
@@ -28,7 +30,19 @@
     }
   }
 
-  renderTheme();
+  function restoreTheme() {
+    readPreference();
+    renderTheme();
+  }
+
+  restoreTheme();
+  // 返回缓存页面，或其他标签页更新偏好时，也要反映最近的选择。
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) restoreTheme();
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key === key || event.key === null) restoreTheme();
+  });
   system.addEventListener('change', renderTheme);
   document.addEventListener('DOMContentLoaded', () => {
     button = document.querySelector('[data-theme-toggle]');

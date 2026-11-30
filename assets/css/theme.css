@@ -1,4 +1,4 @@
-/* 首页的主题入口在窄屏与导航菜单并排显示。 */
+/* 主题入口在窄屏与导航菜单并排显示。 */
 .theme-toggle:not([hidden]) {
   display: grid;
   width: 44px;
@@ -21,13 +21,17 @@
   outline-offset: 3px;
 }
 
-.theme-sun,
-[data-theme="dark"] .theme-moon {
-  display: none;
+/* 图标跟随按钮前景色，六个页面共用同一组太阳和月亮。 */
+.theme-toggle::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M20.5 13.2A8.5 8.5 0 0 1 10.8 3.5a8.6 8.6 0 1 0 9.7 9.7Z'/%3E%3C/svg%3E");
 }
 
-[data-theme="dark"] .theme-sun {
-  display: inline;
+[data-theme="dark"] .theme-toggle::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5'/%3E%3C/svg%3E");
 }
 
 /* 共用色板负责正文与卡片，独立展示区保留各自的品牌强调色。 */
@@ -116,6 +120,39 @@
 
 [data-theme="dark"] .airplay .eyebrow {
   color: #9fc5ff;
+}
+
+/* 下载页提示与帮助搜索沿用主题色板。 */
+[data-theme="dark"] .release-notice {
+  color: #f6d897;
+  border-color: #685532;
+  background: #30291d;
+}
+
+[data-theme="dark"] .button.green {
+  color: var(--paper);
+}
+
+[data-theme="dark"] .button.disabled {
+  color: var(--muted);
+  background: #2c3932;
+}
+
+[data-theme="dark"] .search-wrap input {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+[data-theme="dark"] .search-wrap input::placeholder {
+  color: var(--muted);
+}
+
+[data-theme="dark"] .search-wrap::after {
+  filter: brightness(1.9);
+}
+
+[data-theme="dark"] .article code {
+  color: var(--brand-dark);
 }
 
 @media (max-width: 720px) {
