@@ -57,8 +57,8 @@ test('重复打包清除旧产物，开发文件不会进入网站目录', (t) =
 });
 
 // 中英文首页共用一组实拍图，HTML 的固有尺寸须与 PNG 一致以预留正确空间。
-test('中英文首页的四张产品截图一致，且声明尺寸与图片匹配', () => {
-  const expected = ['home', 'apps', 'performance', 'files'];
+test('中英文首页的五张产品截图一致，且声明尺寸与图片匹配', () => {
+  const expected = ['home', 'control', 'apps', 'performance', 'files'];
   function screenshotPaths(page) {
     const html = readFileSync(join(root, page), 'utf8');
     const images = [...html.matchAll(/<img\b[^>]*src="([^"]*\/screenshot-([^"?]+)\.png(?:\?[^"]*)?)"[^>]*>/g)];

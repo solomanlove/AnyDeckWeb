@@ -303,16 +303,12 @@
 
 .gallery {
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 20px;
-}
-
-.gallery-column {
-  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
 .shot {
+  margin: 0;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 22px;
