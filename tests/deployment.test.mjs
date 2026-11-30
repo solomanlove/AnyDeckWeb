@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -67,6 +68,11 @@ test('中英文首页的五张产品截图一致，且声明尺寸与图片匹�
       const url = new URL(src, new URL(page, base));
       const file = join(root, url.pathname.slice(base.pathname.length));
       const png = readFileSync(file);
+      // 使用内容摘要的截图在同一 App 版本内重拍时也会刷新缓存。
+      const version = url.searchParams.get('v');
+      if (/^[0-9a-f]{12}$/.test(version)) {
+        assert.equal(version, createHash('sha256').update(png).digest('hex').slice(0, 12));
+      }
       assert.equal(png.toString('ascii', 12, 16), 'IHDR');
       assert.equal(Number(tag.match(/\bwidth="(\d+)"/)?.[1]), png.readUInt32BE(16));
       assert.equal(Number(tag.match(/\bheight="(\d+)"/)?.[1]), png.readUInt32BE(20));
