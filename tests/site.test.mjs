@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 
 const root = resolve(import.meta.dirname, '..');
-const pages = ['index.html', 'download.html', 'help.html', 'versions.html', 'usb-debugging.html'];
+const pages = ['index.html', 'download.html', 'help.html', 'versions.html', 'usb-debugging.html', 'architecture.html'];
 const failures = [];
 
 for (const page of pages) {

@@ -17,7 +17,7 @@ test('发布产物包含全部官网页面，且页面和 CSS 资源在项目子
   buildSite(output);
 
   const pages = readdirSync(root).filter((entry) => entry.endsWith('.html'));
-  assert.deepEqual(readdirSync(output).sort(), [...pages, 'en', 'assets', '.nojekyll'].sort());
+  assert.deepEqual(readdirSync(output).sort(), [...pages, 'architecture', 'en', 'assets', '.nojekyll'].sort());
   for (const page of pages) {
     assert.equal(readFileSync(join(output, page), 'utf8'), readFileSync(join(root, page), 'utf8'));
   }
@@ -80,4 +80,36 @@ test('中英文首页的五张产品截图一致，且声明尺寸与图片匹�
     });
   }
   assert.deepEqual(screenshotPaths('index.html'), screenshotPaths('en/index.html'));
+});
+
+test('技术架构可通过两种语言的帮助目录和搜索卡片打开', () => {
+  for (const dir of ['', 'en/']) {
+    const help = readFileSync(join(root, dir, 'help.html'), 'utf8');
+    assert.match(help, /<a href="architecture\.html">[^<]+<\/a><\/aside>/);
+    const cards = help.match(/<article class="help-card" data-search-item>[\s\S]*?<\/article>/g) ?? [];
+    assert.ok(cards.some((card) => card.includes('href="architecture.html"')), dir || 'zh-CN');
+  }
+});
+
+test('两种语言的首页社区区均展示技术架构入口', () => {
+  for (const dir of ['', 'en/']) {
+    const home = readFileSync(join(root, dir, 'index.html'), 'utf8');
+    assert.match(home, /<footer\b[\s\S]*?>GitHub<\/a><a href="architecture\.html">[^<]+<\/a>/);
+  }
+});
+
+test('中英文架构页打开各自的独立图，并引用同一公开源码提交', () => {
+  const revisions = new Set();
+  for (const [dir, lang] of [['', 'zh-CN'], ['en/', 'en']]) {
+    const page = readFileSync(join(root, dir, 'architecture.html'), 'utf8');
+    const frame = page.match(/<iframe\b[^>]*\bsrc="([^"]+)"/)?.[1];
+    assert.equal(frame, 'architecture/diagram.html');
+    assert.ok(page.includes(`href="${frame}" target="_blank"`));
+    const diagram = readFileSync(join(root, dir, frame), 'utf8');
+    assert.ok(diagram.includes(`<html lang="${lang}"`));
+    const sourceLinks = [...diagram.matchAll(/https:\/\/github\.com\/solomanlove\/AnyDeck\/blob\/([0-9a-f]{40})\/[^"\s]+#L\d+/g)];
+    assert.ok(sourceLinks.length > 0, lang);
+    for (const [, revision] of sourceLinks) revisions.add(revision);
+  }
+  assert.equal(revisions.size, 1);
 });
