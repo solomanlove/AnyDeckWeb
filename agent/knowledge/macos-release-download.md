@@ -2,7 +2,7 @@
 
 ## 需求与范围
 
-当前 v1.0.3 下载页分别提供 Apple Silicon（arm64）与 Intel（x86_64）的固定版本 DMG 按钮和 ZIP 链接，并提供共用 SHA-256 与 Release 入口。要求 macOS 12 或更新，用户按“关于本机”的芯片或处理器选择对应版本。Windows、Linux 维持未开放下载状态。
+当前 v1.0.4 下载页分别提供 Apple Silicon（arm64）与 Intel（x86_64）的固定版本 DMG 按钮和 ZIP 链接，并提供共用 SHA-256 与 Release 入口。要求 macOS 12 或更新，用户按“关于本机”的芯片或处理器选择对应版本。Windows、Linux 维持未开放下载状态。
 
 下载入口更新限于下载页；后续 scrcpy 依赖纠错同步覆盖首页、帮助页与下载页。不改截图或图片资源。
 
@@ -45,3 +45,7 @@ git push origin main
 ## v1.0.3 下载更新
 
 中英文下载页的 Apple Silicon、Intel 安装包、备用 ZIP、SHA-256 清单与发布说明均指向 [AnyDeck v1.0.3](https://github.com/solomanlove/AnyDeck/releases/tag/v1.0.3)。
+
+## v1.0.4 下载更新
+
+中英文下载页的 Apple Silicon、Intel 安装包、备用 ZIP、SHA-256 清单与发布说明均指向 [AnyDeck v1.0.4](https://github.com/solomanlove/AnyDeck/releases/tag/v1.0.4)。
