@@ -1,13 +1,13 @@
-// 下载入口与安装指引回归：已发布的 macOS 可下载，其它平台不误导用户。
+// 下载入口与安装指引回归：macOS 和 Windows 入口直达正式版，Linux 保持禁用。
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const html = readFileSync(new URL('../download.html', import.meta.url), 'utf8');
 const release = 'https://github.com/solomanlove/AnyDeck/releases';
-const tag = 'v1.0.4';
+const tag = 'v1.0.5';
 
-test('macOS v1.0.4 展示当前版本并将两个架构的按钮链接到对应安装包', () => {
+test('macOS v1.0.5 展示当前版本并将两个架构的按钮链接到对应安装包', () => {
   const card = html.match(/<article\b[^>]*id="macos-download"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '';
   assert.match(card, /Apple Silicon（M1 或更新）/);
   assert.match(card, /macOS 12/);
@@ -27,13 +27,25 @@ test('macOS v1.0.4 展示当前版本并将两个架构的按钮链接到对应�
   assert.doesNotMatch(html, /公开安装包尚未发布|当前公开仓库尚未发布|截至 2026-10-26/);
 });
 
-test('Windows 与 Linux 仍明确显示暂未开放下载', () => {
-  const cards = [...html.matchAll(/<article class="download-card"[^>]*>[\s\S]*?<\/article>/g)].map((item) => item[0]);
-  assert.equal(cards.length, 3);
-  for (const platform of ['Windows', 'Linux']) {
-    const card = cards.find((item) => item.includes(platform)) ?? '';
-    assert.match(card, /aria-disabled="true"/);
-    assert.doesNotMatch(card, /href=/);
+test('中英文 Windows x64 安装版和便携版对应正确文件，Linux 保持禁用', () => {
+  for (const page of [html, readFileSync(new URL('../en/download.html', import.meta.url), 'utf8')]) {
+    const cards = [...page.matchAll(/<article class="download-card"[^>]*>[\s\S]*?<\/article>/g)].map((item) => item[0]);
+    assert.equal(cards.length, 3);
+    const windows = cards.find((item) => item.includes('id="windows-download"'));
+    assert.ok(windows.includes(tag + ' · x64'));
+    assert.doesNotMatch(windows, /aria-disabled|class="button disabled"/);
+    assert.match(windows, /未签名|unsigned/);
+    assert.match(windows, /any_deck\.exe/);
+    for (const [asset, label] of [['AnyDeck-Windows-x64-Setup.exe', 'EXE'], ['AnyDeck-Windows-x64.zip', 'ZIP']]) {
+      const href = release + '/download/' + tag + '/' + asset;
+      assert.ok(windows.split('href="' + href + '">')[1]?.split('</a>')[0].includes(label));
+    }
+    for (const name of ['INSTALL-macOS.md', 'INSTALL-Windows.md', 'SHA256SUMS']) {
+      assert.ok(page.includes(release + '/download/' + tag + '/' + name));
+    }
+    const linux = cards.find((item) => item.includes('Linux'));
+    assert.match(linux, /aria-disabled="true"/);
+    assert.doesNotMatch(linux, /href=/);
   }
 });
 

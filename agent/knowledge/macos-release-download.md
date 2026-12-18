@@ -1,8 +1,8 @@
-# macOS 双架构下载入口与安装说明
+# macOS 与 Windows 下载入口和安装说明
 
 ## 需求与范围
 
-当前 v1.0.4 下载页分别提供 Apple Silicon（arm64）与 Intel（x86_64）的固定版本 DMG 按钮和 ZIP 链接，并提供共用 SHA-256 与 Release 入口。要求 macOS 12 或更新，用户按“关于本机”的芯片或处理器选择对应版本。Windows、Linux 维持未开放下载状态。
+当前 v1.0.5 下载页分别提供 Apple Silicon（arm64）与 Intel（x86_64）的固定版本 DMG 按钮和 ZIP 链接，并提供共用 SHA-256 与 Release 入口。要求 macOS 12 或更新，用户按“关于本机”的芯片或处理器选择对应版本。Windows x64 提供未签名的安装程序和便携版，Linux 仍需从源码构建。
 
 下载入口更新限于下载页；后续 scrcpy 依赖纠错同步覆盖首页、帮助页与下载页。不改截图或图片资源。
 
@@ -49,3 +49,7 @@ git push origin main
 ## v1.0.4 下载更新
 
 中英文下载页的 Apple Silicon、Intel 安装包、备用 ZIP、SHA-256 清单与发布说明均指向 [AnyDeck v1.0.4](https://github.com/solomanlove/AnyDeck/releases/tag/v1.0.4)。
+
+## v1.0.5 下载更新
+
+中英文下载页在原有 macOS 双架构入口旁提供 [Windows x64 安装版和便携版](https://github.com/solomanlove/AnyDeck/releases/tag/v1.0.5)。每次发布同步更新版本文案、六个安装包、两份安装说明、SHA-256 清单及 Release 链接。便携版须完整解压后运行 `any_deck.exe`。
